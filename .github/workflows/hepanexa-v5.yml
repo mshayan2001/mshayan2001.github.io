@@ -1,0 +1,71 @@
+name: Verify HepaNexa V5 research preview
+on:
+  push:
+    branches: [clinical-v5]
+    paths:
+      - HepaNexa-v5-research-source.zip
+      - .github/workflows/hepanexa-v5.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hepanexa-v5-preview
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract V5 source
+        run: mkdir -p v5-source && unzip -q HepaNexa-v5-research-source.zip -d v5-source
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: v5-source/pnpm-lock.yaml
+      - name: Dependency install
+        working-directory: v5-source
+        run: pnpm install --frozen-lockfile
+      - name: V5 presentation and V4 clinical regression tests
+        working-directory: v5-source
+        run: |
+          set -o pipefail
+          node --experimental-strip-types --test tests/v5-presentation.test.cjs | tee V5-presentation-test-results.txt
+          pnpm run test:clinical | tee V5-clinical-test-results.txt
+          pnpm run typecheck:clinical
+          pnpm run typecheck:libs
+          pnpm --filter @workspace/masld-assessment run typecheck
+      - name: Build under independent preview path
+        working-directory: v5-source
+        run: PORT=5173 BASE_PATH=/clinical-v5/ pnpm --filter @workspace/masld-assessment run build
+      - name: Verify static output and package
+        run: |
+          test -f v5-source/artifacts/masld-assessment/dist/public/index.html
+          grep -q HepaNexa v5-source/artifacts/masld-assessment/dist/public/index.html
+          mkdir -p preview-v5
+          cp -a v5-source/artifacts/masld-assessment/dist/public/. preview-v5/
+          cp preview-v5/index.html preview-v5/404.html
+          cp v5-source/V5-README.md v5-source/V4-CLINICAL-SAFETY.md v5-source/V5-presentation-test-results.txt v5-source/V5-clinical-test-results.txt preview-v5/
+          (cd preview-v5 && zip -qr ../HepaNexa-v5-preview.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HepaNexa-v5-verified-preview
+          path: |
+            HepaNexa-v5-preview.zip
+            v5-source/V5-presentation-test-results.txt
+            v5-source/V5-clinical-test-results.txt
+          if-no-files-found: error
+      - name: Stage verified static files on experimental branch only
+        if: github.ref == 'refs/heads/clinical-v5'
+        run: |
+          mkdir -p clinical-v5
+          cp -a preview-v5/. clinical-v5/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f clinical-v5/
+          git diff --cached --quiet && exit 0
+          git commit -m 'Stage verified HepaNexa V5 research preview on experimental branch'
+          git push origin HEAD:clinical-v5
