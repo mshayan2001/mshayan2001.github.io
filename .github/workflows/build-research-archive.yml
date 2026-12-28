@@ -1,0 +1,30 @@
+name: Build MASLD v2 research preview (no deployment)
+on:
+  push:
+    branches: [clinical-v2]
+    paths: ['MASLD-v2-research-source.zip']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q MASLD-v2-research-source.zip -d research-source
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pnpm install --frozen-lockfile
+        working-directory: research-source
+      - run: pnpm run build:github-pages
+        working-directory: research-source
+      - uses: actions/upload-artifact@v4
+        with:
+          name: masld-github-pages-research-preview
+          path: research-source/generated-artifacts/masld-github-pages.zip
+          if-no-files-found: error
