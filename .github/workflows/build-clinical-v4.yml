@@ -1,0 +1,99 @@
+name: Verify MASLD V4 research preview
+on:
+  push:
+    branches: [clinical-v4]
+    paths: ['v4-development/**', '.github/workflows/build-clinical-v4.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reconstruct V4 from immutable V3 source
+        run: |
+          unzip -q MASLD-v3-research-source.zip -d research-source
+          python3 - <<'PY'
+          import os,shutil
+          for root,dirs,files in os.walk('research-source',topdown=True):
+              for d in list(dirs):
+                  if d in ('node_modules','dist','.git'):
+                      shutil.rmtree(os.path.join(root,d))
+                      dirs.remove(d)
+              for f in files:
+                  if f.endswith('.tsbuildinfo'): os.remove(os.path.join(root,f))
+          PY
+          python3 v4-development/apply_v4.py research-source
+          cp v4-development/replay_cases.cjs research-source/tests/v4-audit.cjs
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pnpm install --frozen-lockfile
+        working-directory: research-source
+      - name: Re-run 100 legacy cases and 50 supplemental cases
+        run: node v4-development/replay_cases.cjs research-source reports
+      - name: Clinical regression suite and type checking
+        working-directory: research-source
+        run: |
+          set -o pipefail
+          pnpm run test:clinical | tee V4-test-results.txt
+          pnpm run typecheck:clinical
+          pnpm run typecheck:libs
+          pnpm --filter @workspace/masld-assessment run typecheck
+      - name: Build V4 in isolated subpath
+        working-directory: research-source
+        run: PORT=5173 BASE_PATH=/clinical-v4/ pnpm --filter @workspace/masld-assessment run build
+      - name: Verify static output and package
+        run: |
+          mkdir -p clinical-v4
+          cp -a research-source/artifacts/masld-assessment/dist/public/. clinical-v4/
+          cp research-source/V4-CLINICAL-SAFETY.md research-source/V4-README.md research-source/VALIDATION-PROTOCOL-DRAFT.md research-source/V4-test-results.txt clinical-v4/
+          cp reports/V4-audit-summary.json reports/V4-audit-150.csv reports/V4-audit-150.json clinical-v4/
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          root=Path('clinical-v4')
+          html=(root/'index.html').read_text()
+          assert 'noindex' in html and 'Synthetic data only' in html
+          class Check(HTMLParser):
+              count=0
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  u=a.get('src') if tag=='script' else a.get('href') if tag=='link' else None
+                  if not u or not u.startswith('/'):return
+                  assert u.startswith('/clinical-v4/'),u
+                  assert (root/urlsplit(u).path.removeprefix('/clinical-v4/')).is_file(),u
+                  self.count+=1
+          c=Check()
+          c.feed(html)
+          assert c.count>=2
+          js=''.join(p.read_text() for p in (root/'assets').glob('*.js'))
+          for marker in ('4.0.0-research-preview','First name (fictional)','Last name (fictional)','RF10','RF11','RF12','RX09','CIR02','FU01'):
+              assert marker in js, marker
+          PY
+          (cd research-source && zip -qr ../MASLD-v4-research-source.zip . -x 'node_modules/*' '*/node_modules/*' '*/dist/*' '*.tsbuildinfo' '.git/*')
+          (cd clinical-v4 && zip -qr ../MASLD-v4-preview.zip .)
+      - name: Upload evidence and output even when validation fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: masld-v4-verification
+          path: |
+            reports/
+            research-source/V4-test-results.txt
+            MASLD-v4-research-source.zip
+            MASLD-v4-preview.zip
+          if-no-files-found: warn
+      - name: Stage verified preview on V4 branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f clinical-v4/ MASLD-v4-research-source.zip
+          git diff --cached --quiet || git commit -m "Stage verified V4 research preview with audit reports"
+          git push origin HEAD:clinical-v4
