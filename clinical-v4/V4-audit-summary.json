@@ -1,0 +1,19 @@
+{
+  "version": "4.0.0-research-preview",
+  "legacy": {
+    "total": 100,
+    "passed": 99
+  },
+  "supplement": {
+    "total": 50,
+    "passed": 50
+  },
+  "failures": [
+    {
+      "id": "C015",
+      "mismatch": [
+        "classification: expected \"MASLD\"; actual \"Unclassified\""
+      ]
+    }
+  ]
+}
