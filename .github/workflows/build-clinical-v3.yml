@@ -1,0 +1,77 @@
+name: Build MASLD V3 synthetic research preview
+on:
+  push:
+    branches: [clinical-v3]
+    paths: ['v3-development/apply_v3.py', '.github/workflows/build-clinical-v3.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q MASLD-v2-research-source.zip -d research-source
+          python3 v3-development/apply_v3.py research-source
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pnpm install --frozen-lockfile
+        working-directory: research-source
+      - name: Clinical tests and type checking
+        working-directory: research-source
+        run: |
+          set -o pipefail
+          pnpm run test:clinical | tee V3-test-results.txt
+          pnpm run typecheck:clinical
+          pnpm run typecheck:libs
+          pnpm --filter @workspace/masld-assessment run typecheck
+      - name: Build isolated application
+        working-directory: research-source
+        run: PORT=5173 BASE_PATH=/clinical-v3/ pnpm --filter @workspace/masld-assessment run build
+      - name: Validate static output and package source
+        run: |
+          mkdir -p clinical-v3
+          cp -a research-source/artifacts/masld-assessment/dist/public/. clinical-v3/
+          cp research-source/V3-CLINICAL-SAFETY.md research-source/VALIDATION-PROTOCOL-DRAFT.md research-source/V3-README.md research-source/V3-test-results.txt clinical-v3/
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          root=Path('clinical-v3')
+          html=(root/'index.html').read_text()
+          assert 'noindex' in html and 'Synthetic data only' in html
+          class Check(HTMLParser):
+              count=0
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  u=a.get('src') if tag=='script' else a.get('href') if tag=='link' else None
+                  if not u or not u.startswith('/'):return
+                  assert u.startswith('/clinical-v3/'),u
+                  assert (root/urlsplit(u).path.removeprefix('/clinical-v3/')).is_file(),u
+                  self.count+=1
+          c=Check()
+          c.feed(html)
+          assert c.count>=2
+          PY
+          (cd research-source && zip -qr ../MASLD-v3-research-source.zip . -x '*/node_modules/*' '*/dist/*' '*.tsbuildinfo' '.git/*')
+          (cd clinical-v3 && zip -qr ../MASLD-v3-preview.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: masld-v3-research
+          path: |
+            MASLD-v3-research-source.zip
+            MASLD-v3-preview.zip
+            research-source/V3-test-results.txt
+      - name: Stage verified preview on V3 branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f clinical-v3/ MASLD-v3-research-source.zip
+          git diff --cached --quiet || git commit -m "Stage verified V3 research preview"
+          git push origin HEAD:clinical-v3
