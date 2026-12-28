@@ -57,7 +57,7 @@ export function invalidFields(i: Input): string[] {
     if (v == null || (["ast","alt","plateletCount"].includes(k) && v === 0)) continue; // existing UI missing sentinel
     if (!validPositive(v,bounds[k] ?? Infinity)) out.push(k);
   }
-  for (const [k,v,max] of [["waist",i.waistCircumferenceCm,300],["SBP",i.systolicBP,300],["DBP",i.diastolicBP,200]] as const) {
+  for (const [k,v,max] of [["waist",i.waistCircumferenceCm,300],["SBP",i.systolicBP,300],["DBP",i.diastolicBP,200],["OGTT",i.ogtt2h,100]] as const) {
     if(v != null && !validPositive(v,max)) out.push(k);
   }
   if (validPositive(i.systolicBP) && validPositive(i.diastolicBP) && i.systolicBP <= i.diastolicBP) out.push("BP order");
@@ -103,10 +103,10 @@ export function safetyPlan(i: Input, r: AssessmentResults, metabolicCount:number
 ''')
 write(A+'lib/pharmacotherapy.ts','''import type { ClinicalAssessmentInput } from "./masldAlgorithm";
 import type { AssessmentResults, TreatmentPlan } from "@workspace/api-client-react";
-import { REFS, invalidFields } from "./clinical-safety";
+import { REFS, invalidFields, REVIEW_FIELDS, type ReviewKey, validPositive } from "./clinical-safety";
 export function pharmacyDiscussion(i:Omit<ClinicalAssessmentInput,"results">,r:AssessmentResults,plan:TreatmentPlan,competing:boolean):string[]{
   const out=["[RX00] Education only: no prescription, dose or medication changes. Local approval, complete medication list, allergy, pregnancy, renal/hepatic function and interactions require independent pharmacist/prescriber review."];
-  if(plan.urgencyLevel==="urgent"||i.age<18||i.safetyReview?.pregnancy!==false||i.acuteIllness!==false||competing||invalidFields(i).length||i.confirmedAdvancedLiverDisease||r.hasCirchosis||i.safetyReview?.hbv===true||i.safetyReview?.hcv===true||i.safetyReview?.otherEtiology===true||i.safetyReview?.historicalAlcohol===true||!i.safetyReview||Object.values(i.safetyReview).some(v=>v==null)) return [...out,"[RX01] Drug-specific discussion withheld due to safety/scope concerns or incomplete history. "+REFS.EASL];
+  if(plan.urgencyLevel==="urgent"||i.age<18||i.safetyReview?.pregnancy!==false||i.acuteIllness!==false||competing||invalidFields(i).length||i.confirmedAdvancedLiverDisease||r.hasCirchosis||i.safetyReview?.hbv===true||i.safetyReview?.hcv===true||i.safetyReview?.otherEtiology===true||i.safetyReview?.historicalAlcohol===true||!i.safetyReview||(Object.keys(REVIEW_FIELDS) as ReviewKey[]).some(k=>typeof i.safetyReview?.[k]!=="boolean")||i.safetyReview.frailty===true||[i.labValues.ast,i.labValues.alt,i.labValues.plateletCount,i.labValues.bilirubin,i.labValues.inr,i.labValues.albumin,i.labValues.creatinine].some(v=>!validPositive(v))) return [...out,"[RX01] Drug-specific discussion withheld due to safety/scope concerns or incomplete history. "+REFS.EASL];
   if(r.hasMASH && (r.fibrosisStage==="F2"||r.fibrosisStage==="F3")){
     out.push("[RX02] Resmetirom: US accelerated-approval indication includes noncirrhotic adult MASH F2–F3. Not an eligibility determination. Review hepatic impairment, liver injury, gallbladder history, CYP2C8 inhibitors, OATP inhibitors and statin interactions; confirm current local label. "+REFS.RES);
     out.push("[RX03] Injectable semaglutide (Wegovy): US accelerated-approval indication includes adult noncirrhotic MASH F2–F3, independent of obesity. Review personal/family MTC, MEN2, hypersensitivity, pregnancy, pancreatitis/gallbladder history, GI tolerability, renal status, retinopathy and overlapping GLP-1 therapy; confirm local label. "+REFS.SEMA);
@@ -122,7 +122,7 @@ export function pharmacyDiscussion(i:Omit<ClinicalAssessmentInput,"results">,r:A
 ''')
 p=root/(A+'lib/masldAlgorithm.ts')
 s=p.read_text()
-s=s.replace('  acuteIllness?: boolean | null;', '  safetyReview?: Review;\\n  systolicBP?: number | null;\\n  diastolicBP?: number | null;\\n  ogtt2h?: number | null;\\n  lipidTreatment?: boolean;\\n  acuteIllness?: boolean | null;'.replace('\\\\n','\\n'))
+s=s.replace('  acuteIllness?: boolean | null;', '  safetyReview?: Review;\n  systolicBP?: number | null;\n  diastolicBP?: number | null;\n  ogtt2h?: number | null;\n  lipidTreatment?: boolean;\n  acuteIllness?: boolean | null;')
 # Python source is emitted with normal escapes; repair literal backslash-n if necessary.
 s=s.replace('\\\\n  systolicBP','\\n  systolicBP').replace('\\\\n  diastolicBP','\\n  diastolicBP').replace('\\\\n  ogtt2h','\\n  ogtt2h').replace('\\\\n  lipidTreatment','\\n  lipidTreatment').replace('\\\\n  acuteIllness','\\n  acuteIllness')
 s='import { safetyPlan, invalidFields, validPositive, type Review } from "./clinical-safety";\nimport { pharmacyDiscussion } from "./pharmacotherapy";\n'+s
@@ -140,7 +140,7 @@ s=s[:start]+'''  const waistCutoff = ethnicity === "caucasian" ? (isMale ? 94 : 
   ];
 '''+s[end:]
 s=s.replace('sldClassification = AssessmentResultsSldClassification.CryptogenicSLD;','sldClassification = AssessmentResultsSldClassification.Unclassified;')
-s=s.replace('  // ─── 3. MASH DIAGNOSIS','  if (invalidFields(input).length || isPediatric) sldClassification = AssessmentResultsSldClassification.Unclassified;\n\n  // ─── 3. MASH DIAGNOSIS')
+s=s.replace('  // ─── 3. MASH DIAGNOSIS','  if (invalidFields(input).length || isPediatric || input.safetyReview?.pregnancy===true) sldClassification = AssessmentResultsSldClassification.Unclassified;\n\n  // ─── 3. MASH DIAGNOSIS')
 # Replace old competing cause/management decisions by centralized engine. Preserve independent calculators and historical regression.
 start=s.index('  // ─── 11. URGENCY LEVEL')
 s=s[:start]+'''  const competing = hasSecondaryCauses || hasHepatotoxicDrugs;
@@ -161,7 +161,7 @@ s=s[:start]+'''  const competing = hasSecondaryCauses || hasHepatotoxicDrugs;
 '''
 # For an invalid ancillary field, preserve numeric FIB-4 only if all required inputs are valid? Conservative suppression is intentional.
 p.write_text(s)
-edit('lib/api-client-react/src/generated/api.schemas.ts',"  CryptogenicSLD: 'CryptogenicSLD',","  CryptogenicSLD: 'CryptogenicSLD',\\n  Unclassified: 'Unclassified',".replace('\\\\n','\\n'))
+edit('lib/api-client-react/src/generated/api.schemas.ts',"  CryptogenicSLD: 'CryptogenicSLD',","  CryptogenicSLD: 'CryptogenicSLD',\n  Unclassified: 'Unclassified',")
 # Form context and numeric BP/OGTT, explicit unknown.
 W=A+'pages/assessment-wizard.tsx'
 edit(W,'import { useState, useMemo } from "react";','import { useState, useMemo } from "react";\nimport { REVIEW_FIELDS, type ReviewKey, invalidFields } from "@/lib/clinical-safety";')
