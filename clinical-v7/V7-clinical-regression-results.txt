@@ -1,0 +1,980 @@
+
+> workspace@0.0.0 test:clinical /home/runner/work/mshayan2001.github.io/mshayan2001.github.io/v7-source
+> node --test tests/clinical.test.cjs
+
+TAP version 13
+# Subtest: FAST independently calculated known example
+ok 1 - FAST independently calculated known example
+  ---
+  duration_ms: 1.137799
+  type: 'test'
+  ...
+# Subtest: FAST rejects missing CAP and invalid ranges
+ok 2 - FAST rejects missing CAP and invalid ranges
+  ---
+  duration_ms: 0.158437
+  type: 'test'
+  ...
+# Subtest: FAST is independent of ALT
+ok 3 - FAST is independent of ALT
+  ---
+  duration_ms: 1.859096
+  type: 'test'
+  ...
+# Subtest: FAST not reported in acute illness or missing CAP
+ok 4 - FAST not reported in acute illness or missing CAP
+  ---
+  duration_ms: 0.30825
+  type: 'test'
+  ...
+# Subtest: FAST not reported for NoSLD or alcohol-related SLD
+ok 5 - FAST not reported for NoSLD or alcohol-related SLD
+  ---
+  duration_ms: 0.447598
+  type: 'test'
+  ...
+# Subtest: FIB-4 exact numeric reference
+ok 6 - FIB-4 exact numeric reference
+  ---
+  duration_ms: 0.182192
+  type: 'test'
+  ...
+# Subtest: FIB-4 boundary 1.3 without rounding
+ok 7 - FIB-4 boundary 1.3 without rounding
+  ---
+  duration_ms: 0.345886
+  type: 'test'
+  ...
+# Subtest: FIB-4 boundary 2.67 without rounding
+ok 8 - FIB-4 boundary 2.67 without rounding
+  ---
+  duration_ms: 0.273398
+  type: 'test'
+  ...
+# Subtest: FIB-4 older age cutoff
+ok 9 - FIB-4 older age cutoff
+  ---
+  duration_ms: 0.333107
+  type: 'test'
+  ...
+# Subtest: FIB-4 under 35 and acute/unknown status do not give reassurance
+ok 10 - FIB-4 under 35 and acute/unknown status do not give reassurance
+  ---
+  duration_ms: 0.516441
+  type: 'test'
+  ...
+# Subtest: FIB-4 invalid AST ALT platelets
+ok 11 - FIB-4 invalid AST ALT platelets
+  ---
+  duration_ms: 0.371275
+  type: 'test'
+  ...
+# Subtest: MASH requires available histology and both findings
+ok 12 - MASH requires available histology and both findings
+  ---
+  duration_ms: 0.226448
+  type: 'test'
+  ...
+# Subtest: stale or invalid histology not accepted
+ok 13 - stale or invalid histology not accepted
+  ---
+  duration_ms: 0.233979
+  type: 'test'
+  ...
+# Subtest: histology F4 flagged; stiffness alone not diagnostic
+ok 14 - histology F4 flagged; stiffness alone not diagnostic
+  ---
+  duration_ms: 0.265766
+  type: 'test'
+  ...
+# Subtest: Maddrey PT-based SI conversion
+ok 15 - Maddrey PT-based SI conversion
+  ---
+  duration_ms: 0.066469
+  type: 'test'
+  ...
+# Subtest: Maddrey unavailable without PT control
+ok 16 - Maddrey unavailable without PT control
+  ---
+  duration_ms: 0.03358
+  type: 'test'
+  ...
+# Subtest: Maddrey not inferred from INR or drinking alone
+ok 17 - Maddrey not inferred from INR or drinking alone
+  ---
+  duration_ms: 0.24791
+  type: 'test'
+  ...
+# Subtest: MELD 3.0 lower boundary and female coefficient
+ok 18 - MELD 3.0 lower boundary and female coefficient
+  ---
+  duration_ms: 0.066279
+  type: 'test'
+  ...
+# Subtest: MELD 3.0 clinical reference inputs and units
+ok 19 - MELD 3.0 clinical reference inputs and units
+  ---
+  duration_ms: 0.043735
+  type: 'test'
+  ...
+# Subtest: MELD dialysis creatinine cap
+ok 20 - MELD dialysis creatinine cap
+  ---
+  duration_ms: 0.035413
+  type: 'test'
+  ...
+# Subtest: MELD upper cap and missing inputs
+ok 21 - MELD upper cap and missing inputs
+  ---
+  duration_ms: 0.037426
+  type: 'test'
+  ...
+# Subtest: MELD restricted to confirmed advanced disease or hepatitis
+ok 22 - MELD restricted to confirmed advanced disease or hepatitis
+  ---
+  duration_ms: 0.272727
+  type: 'test'
+  ...
+# Subtest: NoSLD does not prompt MASLD specific liver drugs
+ok 23 - NoSLD does not prompt MASLD specific liver drugs
+  ---
+  duration_ms: 0.230805
+  type: 'test'
+  ...
+# Subtest: Underweight or cirrhosis does not receive calorie restriction
+ok 24 - Underweight or cirrhosis does not receive calorie restriction
+  ---
+  duration_ms: 0.239628
+  type: 'test'
+  ...
+# Subtest: High FAST risk prevents routine follow-up
+ok 25 - High FAST risk prevents routine follow-up
+  ---
+  duration_ms: 0.1342
+  type: 'test'
+  ...
+# Subtest: Unverified VCTE is not interpreted
+ok 26 - Unverified VCTE is not interpreted
+  ---
+  duration_ms: 0.115893
+  type: 'test'
+  ...
+# Subtest: High FAST risk prevents annual low-risk follow-up
+ok 27 - High FAST risk prevents annual low-risk follow-up
+  ---
+  duration_ms: 0.119208
+  type: 'test'
+  ...
+# Subtest: V3 established advanced disease without MELD never routine
+ok 28 - V3 established advanced disease without MELD never routine
+  ---
+  duration_ms: 0.374509
+  type: 'test'
+  ...
+# Subtest: V3 severely abnormal bilirubin INR albumin never routine
+ok 29 - V3 severely abnormal bilirubin INR albumin never routine
+  ---
+  duration_ms: 0.157665
+  type: 'test'
+  ...
+# Subtest: V3 AH overrides low FIB4
+ok 30 - V3 AH overrides low FIB4
+  ---
+  duration_ms: 0.1278
+  type: 'test'
+  ...
+# Subtest: V3 F2 overrides low FIB4
+ok 31 - V3 F2 overrides low FIB4
+  ---
+  duration_ms: 0.117756
+  type: 'test'
+  ...
+# Subtest: V3 HDL zero cannot generate metabolic classification
+ok 32 - V3 HDL zero cannot generate metabolic classification
+  ---
+  duration_ms: 0.12735
+  type: 'test'
+  ...
+# Subtest: V3 explicit negative history + complete core labs permits limited routine
+ok 33 - V3 explicit negative history + complete core labs permits limited routine
+  ---
+  duration_ms: 0.161571
+  type: 'test'
+  ...
+# Subtest: V3 SBP and OGTT and TG and HDL separately recognized
+ok 34 - V3 SBP and OGTT and TG and HDL separately recognized
+  ---
+  duration_ms: 0.32794
+  type: 'test'
+  ...
+# Subtest: V3 unknown clinical screen prevents routine
+ok 35 - V3 unknown clinical screen prevents routine
+  ---
+  duration_ms: 0.166699
+  type: 'test'
+  ...
+# Subtest: V3 no documented metabolic criterion is not definitive cryptogenic
+ok 36 - V3 no documented metabolic criterion is not definitive cryptogenic
+  ---
+  duration_ms: 0.126128
+  type: 'test'
+  ...
+# Subtest: V3 noncirrhotic F2 MASH gets separate US label discussion
+ok 37 - V3 noncirrhotic F2 MASH gets separate US label discussion
+  ---
+  duration_ms: 0.151396
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix bleeding 35 true
+ok 38 - V3 reviewed safety matrix bleeding 35 true
+  ---
+  duration_ms: 0.155202
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix bleeding 35 null
+ok 39 - V3 reviewed safety matrix bleeding 35 null
+  ---
+  duration_ms: 0.102102
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix bleeding 50 true
+ok 40 - V3 reviewed safety matrix bleeding 50 true
+  ---
+  duration_ms: 0.0731
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix bleeding 50 null
+ok 41 - V3 reviewed safety matrix bleeding 50 null
+  ---
+  duration_ms: 0.081732
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix bleeding 66 true
+ok 42 - V3 reviewed safety matrix bleeding 66 true
+  ---
+  duration_ms: 0.06696
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix bleeding 66 null
+ok 43 - V3 reviewed safety matrix bleeding 66 null
+  ---
+  duration_ms: 0.076484
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix confusion 35 true
+ok 44 - V3 reviewed safety matrix confusion 35 true
+  ---
+  duration_ms: 0.072699
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix confusion 35 null
+ok 45 - V3 reviewed safety matrix confusion 35 null
+  ---
+  duration_ms: 0.076384
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix confusion 50 true
+ok 46 - V3 reviewed safety matrix confusion 50 true
+  ---
+  duration_ms: 0.064887
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix confusion 50 null
+ok 47 - V3 reviewed safety matrix confusion 50 null
+  ---
+  duration_ms: 0.109574
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix confusion 66 true
+ok 48 - V3 reviewed safety matrix confusion 66 true
+  ---
+  duration_ms: 0.075683
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix confusion 66 null
+ok 49 - V3 reviewed safety matrix confusion 66 null
+  ---
+  duration_ms: 0.101732
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix jaundice 35 true
+ok 50 - V3 reviewed safety matrix jaundice 35 true
+  ---
+  duration_ms: 0.086969
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix jaundice 35 null
+ok 51 - V3 reviewed safety matrix jaundice 35 null
+  ---
+  duration_ms: 0.081492
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix jaundice 50 true
+ok 52 - V3 reviewed safety matrix jaundice 50 true
+  ---
+  duration_ms: 0.062834
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix jaundice 50 null
+ok 53 - V3 reviewed safety matrix jaundice 50 null
+  ---
+  duration_ms: 0.07379
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix jaundice 66 true
+ok 54 - V3 reviewed safety matrix jaundice 66 true
+  ---
+  duration_ms: 0.060981
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix jaundice 66 null
+ok 55 - V3 reviewed safety matrix jaundice 66 null
+  ---
+  duration_ms: 0.073099
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix ascites 35 true
+ok 56 - V3 reviewed safety matrix ascites 35 true
+  ---
+  duration_ms: 0.098086
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix ascites 35 null
+ok 57 - V3 reviewed safety matrix ascites 35 null
+  ---
+  duration_ms: 0.154791
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix ascites 50 true
+ok 58 - V3 reviewed safety matrix ascites 50 true
+  ---
+  duration_ms: 0.122984
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix ascites 50 null
+ok 59 - V3 reviewed safety matrix ascites 50 null
+  ---
+  duration_ms: 0.157194
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix ascites 66 true
+ok 60 - V3 reviewed safety matrix ascites 66 true
+  ---
+  duration_ms: 0.121371
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix ascites 66 null
+ok 61 - V3 reviewed safety matrix ascites 66 null
+  ---
+  duration_ms: 0.135192
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix kidneyConcern 35 true
+ok 62 - V3 reviewed safety matrix kidneyConcern 35 true
+  ---
+  duration_ms: 0.116444
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix kidneyConcern 35 null
+ok 63 - V3 reviewed safety matrix kidneyConcern 35 null
+  ---
+  duration_ms: 1.620969
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix kidneyConcern 50 true
+ok 64 - V3 reviewed safety matrix kidneyConcern 50 true
+  ---
+  duration_ms: 0.14689
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix kidneyConcern 50 null
+ok 65 - V3 reviewed safety matrix kidneyConcern 50 null
+  ---
+  duration_ms: 0.122693
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix kidneyConcern 66 true
+ok 66 - V3 reviewed safety matrix kidneyConcern 66 true
+  ---
+  duration_ms: 0.096013
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix kidneyConcern 66 null
+ok 67 - V3 reviewed safety matrix kidneyConcern 66 null
+  ---
+  duration_ms: 0.103294
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix pregnancy 35 true
+ok 68 - V3 reviewed safety matrix pregnancy 35 true
+  ---
+  duration_ms: 0.182533
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix pregnancy 35 null
+ok 69 - V3 reviewed safety matrix pregnancy 35 null
+  ---
+  duration_ms: 0.099328
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix pregnancy 50 true
+ok 70 - V3 reviewed safety matrix pregnancy 50 true
+  ---
+  duration_ms: 0.048993
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix pregnancy 50 null
+ok 71 - V3 reviewed safety matrix pregnancy 50 null
+  ---
+  duration_ms: 0.048483
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix pregnancy 66 true
+ok 72 - V3 reviewed safety matrix pregnancy 66 true
+  ---
+  duration_ms: 0.04045
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix pregnancy 66 null
+ok 73 - V3 reviewed safety matrix pregnancy 66 null
+  ---
+  duration_ms: 0.044857
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hbv 35 true
+ok 74 - V3 reviewed safety matrix hbv 35 true
+  ---
+  duration_ms: 0.048582
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hbv 35 null
+ok 75 - V3 reviewed safety matrix hbv 35 null
+  ---
+  duration_ms: 0.078748
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hbv 50 true
+ok 76 - V3 reviewed safety matrix hbv 50 true
+  ---
+  duration_ms: 0.110515
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hbv 50 null
+ok 77 - V3 reviewed safety matrix hbv 50 null
+  ---
+  duration_ms: 0.104606
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hbv 66 true
+ok 78 - V3 reviewed safety matrix hbv 66 true
+  ---
+  duration_ms: 0.091727
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hbv 66 null
+ok 79 - V3 reviewed safety matrix hbv 66 null
+  ---
+  duration_ms: 0.088733
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hcv 35 true
+ok 80 - V3 reviewed safety matrix hcv 35 true
+  ---
+  duration_ms: 0.122413
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hcv 35 null
+ok 81 - V3 reviewed safety matrix hcv 35 null
+  ---
+  duration_ms: 0.10077
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hcv 50 true
+ok 82 - V3 reviewed safety matrix hcv 50 true
+  ---
+  duration_ms: 0.095142
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hcv 50 null
+ok 83 - V3 reviewed safety matrix hcv 50 null
+  ---
+  duration_ms: 0.122223
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hcv 66 true
+ok 84 - V3 reviewed safety matrix hcv 66 true
+  ---
+  duration_ms: 0.098507
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix hcv 66 null
+ok 85 - V3 reviewed safety matrix hcv 66 null
+  ---
+  duration_ms: 0.094241
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix otherEtiology 35 true
+ok 86 - V3 reviewed safety matrix otherEtiology 35 true
+  ---
+  duration_ms: 0.096695
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix otherEtiology 35 null
+ok 87 - V3 reviewed safety matrix otherEtiology 35 null
+  ---
+  duration_ms: 0.094731
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix otherEtiology 50 true
+ok 88 - V3 reviewed safety matrix otherEtiology 50 true
+  ---
+  duration_ms: 0.08669
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix otherEtiology 50 null
+ok 89 - V3 reviewed safety matrix otherEtiology 50 null
+  ---
+  duration_ms: 0.130144
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix otherEtiology 66 true
+ok 90 - V3 reviewed safety matrix otherEtiology 66 true
+  ---
+  duration_ms: 0.056394
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix otherEtiology 66 null
+ok 91 - V3 reviewed safety matrix otherEtiology 66 null
+  ---
+  duration_ms: 0.044406
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix historicalAlcohol 35 true
+ok 92 - V3 reviewed safety matrix historicalAlcohol 35 true
+  ---
+  duration_ms: 0.047641
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix historicalAlcohol 35 null
+ok 93 - V3 reviewed safety matrix historicalAlcohol 35 null
+  ---
+  duration_ms: 0.041141
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix historicalAlcohol 50 true
+ok 94 - V3 reviewed safety matrix historicalAlcohol 50 true
+  ---
+  duration_ms: 0.042584
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix historicalAlcohol 50 null
+ok 95 - V3 reviewed safety matrix historicalAlcohol 50 null
+  ---
+  duration_ms: 0.041652
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix historicalAlcohol 66 true
+ok 96 - V3 reviewed safety matrix historicalAlcohol 66 true
+  ---
+  duration_ms: 0.041132
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix historicalAlcohol 66 null
+ok 97 - V3 reviewed safety matrix historicalAlcohol 66 null
+  ---
+  duration_ms: 0.040511
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix persistentEnzymes 35 true
+ok 98 - V3 reviewed safety matrix persistentEnzymes 35 true
+  ---
+  duration_ms: 0.044276
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix persistentEnzymes 35 null
+ok 99 - V3 reviewed safety matrix persistentEnzymes 35 null
+  ---
+  duration_ms: 0.041182
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix persistentEnzymes 50 true
+ok 100 - V3 reviewed safety matrix persistentEnzymes 50 true
+  ---
+  duration_ms: 0.04014
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix persistentEnzymes 50 null
+ok 101 - V3 reviewed safety matrix persistentEnzymes 50 null
+  ---
+  duration_ms: 0.041242
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix persistentEnzymes 66 true
+ok 102 - V3 reviewed safety matrix persistentEnzymes 66 true
+  ---
+  duration_ms: 0.04058
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix persistentEnzymes 66 null
+ok 103 - V3 reviewed safety matrix persistentEnzymes 66 null
+  ---
+  duration_ms: 0.040881
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix frailty 35 true
+ok 104 - V3 reviewed safety matrix frailty 35 true
+  ---
+  duration_ms: 0.042323
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix frailty 35 null
+ok 105 - V3 reviewed safety matrix frailty 35 null
+  ---
+  duration_ms: 0.041252
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix frailty 50 true
+ok 106 - V3 reviewed safety matrix frailty 50 true
+  ---
+  duration_ms: 0.04074
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix frailty 50 null
+ok 107 - V3 reviewed safety matrix frailty 50 null
+  ---
+  duration_ms: 0.081632
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix frailty 66 true
+ok 108 - V3 reviewed safety matrix frailty 66 true
+  ---
+  duration_ms: 0.063064
+  type: 'test'
+  ...
+# Subtest: V3 reviewed safety matrix frailty 66 null
+ok 109 - V3 reviewed safety matrix frailty 66 null
+  ---
+  duration_ms: 0.045758
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation bilirubin 85.5
+ok 110 - V3 lab escalation bilirubin 85.5
+  ---
+  duration_ms: 0.100069
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation bilirubin 100
+ok 111 - V3 lab escalation bilirubin 100
+  ---
+  duration_ms: 0.041963
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation bilirubin 250
+ok 112 - V3 lab escalation bilirubin 250
+  ---
+  duration_ms: 0.035674
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation inr 1.5
+ok 113 - V3 lab escalation inr 1.5
+  ---
+  duration_ms: 0.052578
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation inr 2
+ok 114 - V3 lab escalation inr 2
+  ---
+  duration_ms: 0.04015
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation inr 3
+ok 115 - V3 lab escalation inr 3
+  ---
+  duration_ms: 0.037115
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation albumin 10
+ok 116 - V3 lab escalation albumin 10
+  ---
+  duration_ms: 0.093069
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation albumin 20
+ok 117 - V3 lab escalation albumin 20
+  ---
+  duration_ms: 0.133379
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation albumin 24.9
+ok 118 - V3 lab escalation albumin 24.9
+  ---
+  duration_ms: 0.099729
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation creatinine 177
+ok 119 - V3 lab escalation creatinine 177
+  ---
+  duration_ms: 0.101031
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation creatinine 200
+ok 120 - V3 lab escalation creatinine 200
+  ---
+  duration_ms: 0.092097
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation creatinine 300
+ok 121 - V3 lab escalation creatinine 300
+  ---
+  duration_ms: 0.084055
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation sodiumMmolL 110
+ok 122 - V3 lab escalation sodiumMmolL 110
+  ---
+  duration_ms: 0.091106
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation sodiumMmolL 120
+ok 123 - V3 lab escalation sodiumMmolL 120
+  ---
+  duration_ms: 0.073089
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation sodiumMmolL 124.9
+ok 124 - V3 lab escalation sodiumMmolL 124.9
+  ---
+  duration_ms: 0.071947
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation ast 500
+ok 125 - V3 lab escalation ast 500
+  ---
+  duration_ms: 0.078938
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation ast 1000
+ok 126 - V3 lab escalation ast 1000
+  ---
+  duration_ms: 0.071546
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation ast 2500
+ok 127 - V3 lab escalation ast 2500
+  ---
+  duration_ms: 0.06724
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation alt 500
+ok 128 - V3 lab escalation alt 500
+  ---
+  duration_ms: 0.070565
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation alt 1000
+ok 129 - V3 lab escalation alt 1000
+  ---
+  duration_ms: 0.101131
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation alt 2500
+ok 130 - V3 lab escalation alt 2500
+  ---
+  duration_ms: 0.094742
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation plateletCount 10
+ok 131 - V3 lab escalation plateletCount 10
+  ---
+  duration_ms: 0.079108
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation plateletCount 20
+ok 132 - V3 lab escalation plateletCount 20
+  ---
+  duration_ms: 0.076735
+  type: 'test'
+  ...
+# Subtest: V3 lab escalation plateletCount 49
+ok 133 - V3 lab escalation plateletCount 49
+  ---
+  duration_ms: 0.078538
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab bilirubin null
+ok 134 - V3 missing invalid core lab bilirubin null
+  ---
+  duration_ms: 0.136013
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab bilirubin NaN
+ok 135 - V3 missing invalid core lab bilirubin NaN
+  ---
+  duration_ms: 0.088392
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab bilirubin Infinity
+ok 136 - V3 missing invalid core lab bilirubin Infinity
+  ---
+  duration_ms: 0.083785
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab bilirubin -1
+ok 137 - V3 missing invalid core lab bilirubin -1
+  ---
+  duration_ms: 0.087961
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab inr null
+ok 138 - V3 missing invalid core lab inr null
+  ---
+  duration_ms: 0.097506
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab inr NaN
+ok 139 - V3 missing invalid core lab inr NaN
+  ---
+  duration_ms: 0.08705
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab inr Infinity
+ok 140 - V3 missing invalid core lab inr Infinity
+  ---
+  duration_ms: 0.120901
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab inr -1
+ok 141 - V3 missing invalid core lab inr -1
+  ---
+  duration_ms: 0.088021
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab albumin null
+ok 142 - V3 missing invalid core lab albumin null
+  ---
+  duration_ms: 0.099409
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab albumin NaN
+ok 143 - V3 missing invalid core lab albumin NaN
+  ---
+  duration_ms: 0.085919
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab albumin Infinity
+ok 144 - V3 missing invalid core lab albumin Infinity
+  ---
+  duration_ms: 0.112387
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab albumin -1
+ok 145 - V3 missing invalid core lab albumin -1
+  ---
+  duration_ms: 0.087881
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab creatinine null
+ok 146 - V3 missing invalid core lab creatinine null
+  ---
+  duration_ms: 0.089534
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab creatinine NaN
+ok 147 - V3 missing invalid core lab creatinine NaN
+  ---
+  duration_ms: 0.075443
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab creatinine Infinity
+ok 148 - V3 missing invalid core lab creatinine Infinity
+  ---
+  duration_ms: 0.079429
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab creatinine -1
+ok 149 - V3 missing invalid core lab creatinine -1
+  ---
+  duration_ms: 0.107711
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab ast null
+ok 150 - V3 missing invalid core lab ast null
+  ---
+  duration_ms: 0.103514
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab ast NaN
+ok 151 - V3 missing invalid core lab ast NaN
+  ---
+  duration_ms: 0.083475
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab ast Infinity
+ok 152 - V3 missing invalid core lab ast Infinity
+  ---
+  duration_ms: 0.102953
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab ast -1
+ok 153 - V3 missing invalid core lab ast -1
+  ---
+  duration_ms: 0.049934
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab alt null
+ok 154 - V3 missing invalid core lab alt null
+  ---
+  duration_ms: 0.049955
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab alt NaN
+ok 155 - V3 missing invalid core lab alt NaN
+  ---
+  duration_ms: 0.03993
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab alt Infinity
+ok 156 - V3 missing invalid core lab alt Infinity
+  ---
+  duration_ms: 0.08716
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab alt -1
+ok 157 - V3 missing invalid core lab alt -1
+  ---
+  duration_ms: 0.085758
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab plateletCount null
+ok 158 - V3 missing invalid core lab plateletCount null
+  ---
+  duration_ms: 0.141261
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab plateletCount NaN
+ok 159 - V3 missing invalid core lab plateletCount NaN
+  ---
+  duration_ms: 0.110986
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab plateletCount Infinity
+ok 160 - V3 missing invalid core lab plateletCount Infinity
+  ---
+  duration_ms: 0.091697
+  type: 'test'
+  ...
+# Subtest: V3 missing invalid core lab plateletCount -1
+ok 161 - V3 missing invalid core lab plateletCount -1
+  ---
+  duration_ms: 0.109554
+  type: 'test'
+  ...
+1..161
+# tests 161
+# suites 0
+# pass 161
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 390.241841

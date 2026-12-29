@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: Typical incomplete case: three named medication options and concrete lifestyle, no referral, no falsely low FIB4
+ok 1 - Typical incomplete case: three named medication options and concrete lifestyle, no referral, no falsely low FIB4
+  ---
+  duration_ms: 2.606361
+  type: 'test'
+  ...
+# Subtest: Unknown acute context is not itself urgent; real acute context is
+ok 2 - Unknown acute context is not itself urgent; real acute context is
+  ---
+  duration_ms: 0.440257
+  type: 'test'
+  ...
+# Subtest: Independent diabetes and lipid treatment remain available if no steatosis
+ok 3 - Independent diabetes and lipid treatment remain available if no steatosis
+  ---
+  duration_ms: 0.172788
+  type: 'test'
+  ...
+# Subtest: Biopsy F2: missing checks retain named conditional options, not eligibility
+ok 4 - Biopsy F2: missing checks retain named conditional options, not eligibility
+  ---
+  duration_ms: 0.292377
+  type: 'test'
+  ...
+# Subtest: Confirmed competing hepatitis blocks liver-directed candidates while metabolic options remain
+ok 5 - Confirmed competing hepatitis blocks liver-directed candidates while metabolic options remain
+  ---
+  duration_ms: 0.279047
+  type: 'test'
+  ...
+# Subtest: Stable advanced disease with missing severity data: parallel management and review
+ok 6 - Stable advanced disease with missing severity data: parallel management and review
+  ---
+  duration_ms: 1.93554
+  type: 'test'
+  ...
+# Subtest: Known urgent bleeding keeps precedence and no elective options
+ok 7 - Known urgent bleeding keeps precedence and no elective options
+  ---
+  duration_ms: 0.226969
+  type: 'test'
+  ...
+# Subtest: Current GLP-1 and prior intolerance never imply automatic additional GLP-1
+ok 8 - Current GLP-1 and prior intolerance never imply automatic additional GLP-1
+  ---
+  duration_ms: 0.4089
+  type: 'test'
+  ...
+# Subtest: Frailty and underweight preserve nutrition, never select obesity therapy
+ok 9 - Frailty and underweight preserve nutrition, never select obesity therapy
+  ---
+  duration_ms: 0.377804
+  type: 'test'
+  ...
+# Subtest: Presentation grouping preserves every rule and avoids duplication across sections
+ok 10 - Presentation grouping preserves every rule and avoids duplication across sections
+  ---
+  duration_ms: 1.224348
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 332.887298
