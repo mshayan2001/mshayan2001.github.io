@@ -34,6 +34,7 @@ jobs:
         run: |
           set -o pipefail
           node --experimental-strip-types --test tests/v5-presentation.test.cjs | tee V5-presentation-test-results.txt
+          V5_PDF_SAMPLE_PATH="$PWD/HepaNexa-fictional-test-report.pdf" node --test tests/v5-pdf.test.cjs | tee V5-pdf-test-results.txt
           pnpm run test:clinical | tee V5-clinical-test-results.txt
           pnpm run typecheck:clinical
           pnpm run typecheck:libs
@@ -45,10 +46,11 @@ jobs:
         run: |
           test -f v5-source/artifacts/masld-assessment/dist/public/index.html
           grep -q HepaNexa v5-source/artifacts/masld-assessment/dist/public/index.html
+          test "$(wc -c < "$(find v5-source/artifacts/masld-assessment/dist/public/assets -name 'assessment-report-pdf-*.js' -print -quit)")" -lt 900000
           mkdir -p preview-v5
           cp -a v5-source/artifacts/masld-assessment/dist/public/. preview-v5/
           cp preview-v5/index.html preview-v5/404.html
-          cp v5-source/V5-README.md v5-source/V4-CLINICAL-SAFETY.md v5-source/V5-presentation-test-results.txt v5-source/V5-clinical-test-results.txt preview-v5/
+          cp v5-source/V5-README.md v5-source/V4-CLINICAL-SAFETY.md v5-source/V5-presentation-test-results.txt v5-source/V5-pdf-test-results.txt v5-source/V5-clinical-test-results.txt preview-v5/
           (cd preview-v5 && zip -qr ../HepaNexa-v5-preview.zip .)
       - uses: actions/upload-artifact@v4
         with:
@@ -57,10 +59,13 @@ jobs:
             HepaNexa-v5-preview.zip
             v5-source/V5-presentation-test-results.txt
             v5-source/V5-clinical-test-results.txt
+            v5-source/V5-pdf-test-results.txt
+            v5-source/HepaNexa-fictional-test-report.pdf
           if-no-files-found: error
       - name: Stage verified static files on experimental branch only
         if: github.ref == 'refs/heads/clinical-v5'
         run: |
+          rm -rf clinical-v5
           mkdir -p clinical-v5
           cp -a preview-v5/. clinical-v5/
           git config user.name 'github-actions[bot]'
