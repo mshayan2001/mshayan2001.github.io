@@ -1,0 +1,72 @@
+name: Verify HepaNexa V6 research preview
+on:
+  push:
+    branches: [clinical-v6]
+    paths:
+      - HepaNexa-v6-research-source.zip
+      - .github/workflows/hepanexa-v6.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hepanexa-v6-preview
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract V6 source
+        run: mkdir -p v6-source && unzip -q HepaNexa-v6-research-source.zip -d v6-source
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: v6-source/pnpm-lock.yaml
+      - name: V6 management tests and retained clinical and presentation regressions
+        working-directory: v6-source
+        run: |
+          set -o pipefail
+          node --experimental-strip-types --test tests/v5-presentation.test.cjs | tee V6-presentation-test-results.txt
+          V5_PDF_SAMPLE_PATH="$PWD/HepaNexa-fictional-test-report.pdf" node --test tests/v5-pdf.test.cjs | tee V6-pdf-test-results.txt
+          pnpm run test:clinical | tee V6-clinical-regression-results.txt
+          node --test tests/v6-management.test.cjs | tee V6-management-test-results.txt
+          pnpm run typecheck:clinical
+          pnpm run typecheck:libs
+          pnpm --filter @workspace/masld-assessment run typecheck
+      - name: Build under independent preview path
+        working-directory: v6-source
+        run: PORT=5173 BASE_PATH=/clinical-v6/ pnpm --filter @workspace/masld-assessment run build
+      - name: Verify static output and package
+        run: |
+          test -f v6-source/artifacts/masld-assessment/dist/public/index.html
+          grep -q 'HepaNexa.*V6' v6-source/artifacts/masld-assessment/dist/public/index.html
+          test "$(wc -c < "$(find v6-source/artifacts/masld-assessment/dist/public/assets -name 'assessment-report-pdf-*.js' -print -quit)")" -lt 900000
+          mkdir -p preview-v6
+          cp -a v6-source/artifacts/masld-assessment/dist/public/. preview-v6/
+          cp preview-v6/index.html preview-v6/404.html
+          cp v6-source/V6-README.md v6-source/V4-CLINICAL-SAFETY.md v6-source/V6-*results.txt preview-v6/
+          (cd preview-v6 && zip -qr ../HepaNexa-v6-preview.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HepaNexa-v6-verified-preview
+          path: |
+            HepaNexa-v6-preview.zip
+            v6-source/V6-*results.txt
+            v6-source/HepaNexa-fictional-test-report.pdf
+          if-no-files-found: error
+      - name: Stage verified static files on experimental branch only
+        if: github.ref == 'refs/heads/clinical-v6'
+        run: |
+          rm -rf clinical-v6
+          mkdir -p clinical-v6
+          cp -a preview-v6/. clinical-v6/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f clinical-v6/
+          git diff --cached --quiet && exit 0
+          git commit -m 'Stage verified HepaNexa V6 personalized management research preview'
+          git push origin HEAD:clinical-v6
