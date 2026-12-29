@@ -2,25 +2,25 @@ TAP version 13
 # Subtest: TG and HDL mg/dL convert to existing SI values
 ok 1 - TG and HDL mg/dL convert to existing SI values
   ---
-  duration_ms: 0.895306
+  duration_ms: 0.873753
   type: 'test'
   ...
 # Subtest: SI to mg/dL round trips without rounding in the engine
 ok 2 - SI to mg/dL round trips without rounding in the engine
   ---
-  duration_ms: 0.310283
+  duration_ms: 0.32359
   type: 'test'
   ...
 # Subtest: Absent values remain absent; zero is retained for validation
 ok 3 - Absent values remain absent; zero is retained for validation
   ---
-  duration_ms: 0.15368
+  duration_ms: 0.205138
   type: 'test'
   ...
 # Subtest: Selected steatosis toggles off, opposite selection replaces it
 ok 4 - Selected steatosis toggles off, opposite selection replaces it
   ---
-  duration_ms: 0.106129
+  duration_ms: 0.147864
   type: 'test'
   ...
 1..4
@@ -31,4 +31,4 @@ ok 4 - Selected steatosis toggles off, opposite selection replaces it
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 86.134655
+# duration_ms 92.81878
