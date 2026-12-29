@@ -2,199 +2,199 @@ TAP version 13
 # Subtest: Low fibrosis risk: active primary care, no referral, concrete lifestyle and monitoring
 ok 1 - Low fibrosis risk: active primary care, no referral, concrete lifestyle and monitoring
   ---
-  duration_ms: 4.920481
+  duration_ms: 2.208427
   type: 'test'
   ...
 # Subtest: Incomplete typical case: no automatic referral or routine-risk reassurance; plan still present
 ok 2 - Incomplete typical case: no automatic referral or routine-risk reassurance; plan still present
   ---
-  duration_ms: 0.613402
+  duration_ms: 0.347675
   type: 'test'
   ...
 # Subtest: Missing systolicBP alone prompts clarification not specialist referral
 ok 3 - Missing systolicBP alone prompts clarification not specialist referral
   ---
-  duration_ms: 0.459243
+  duration_ms: 0.247173
   type: 'test'
   ...
 # Subtest: Missing diastolicBP alone prompts clarification not specialist referral
 ok 4 - Missing diastolicBP alone prompts clarification not specialist referral
   ---
-  duration_ms: 0.309777
+  duration_ms: 0.166992
   type: 'test'
   ...
 # Subtest: Dyslipidemia from TG lab, not checkbox: CV-specific option
 ok 5 - Dyslipidemia from TG lab, not checkbox: CV-specific option
   ---
-  duration_ms: 0.354983
+  duration_ms: 0.205851
   type: 'test'
   ...
 # Subtest: Documented lipid treatment triggers review
 ok 6 - Documented lipid treatment triggers review
   ---
-  duration_ms: 0.270145
+  duration_ms: 1.303129
   type: 'test'
   ...
 # Subtest: Known type 2 diabetes retains conditional option despite missing fibrosis labs
 ok 7 - Known type 2 diabetes retains conditional option despite missing fibrosis labs
   ---
-  duration_ms: 0.416703
+  duration_ms: 0.257519
   type: 'test'
   ...
 # Subtest: Prediabetes never becomes diabetes drug assignment
 ok 8 - Prediabetes never becomes diabetes drug assignment
   ---
-  duration_ms: 0.449031
+  duration_ms: 0.220493
   type: 'test'
   ...
 # Subtest: BP above screening threshold yields measurement and treatment review, not diagnosis
 ok 9 - BP above screening threshold yields measurement and treatment review, not diagnosis
   ---
-  duration_ms: 0.743422
+  duration_ms: 0.408017
   type: 'test'
   ...
 # Subtest: Indeterminate FIB4: secondary test in primary care, not automatic specialist referral
 ok 10 - Indeterminate FIB4: secondary test in primary care, not automatic specialist referral
   ---
-  duration_ms: 0.542309
+  duration_ms: 0.309427
   type: 'test'
   ...
 # Subtest: High FIB4 remains targeted referral
 ok 11 - High FIB4 remains targeted referral
   ---
-  duration_ms: 0.263796
+  duration_ms: 0.154985
   type: 'test'
   ...
 # Subtest: Unreviewed pregnancy is a gap and not negative
 ok 12 - Unreviewed pregnancy is a gap and not negative
   ---
-  duration_ms: 0.224552
+  duration_ms: 0.117107
   type: 'test'
   ...
 # Subtest: Confirmed pregnancy: no adult personalized drug options
 ok 13 - Confirmed pregnancy: no adult personalized drug options
   ---
-  duration_ms: 2.548968
+  duration_ms: 0.075474
   type: 'test'
   ...
 # Subtest: F2 MASH with documented risk: US pathway returns comparison and monitoring
 ok 14 - F2 MASH with documented risk: US pathway returns comparison and monitoring
   ---
-  duration_ms: 0.284021
+  duration_ms: 0.097868
   type: 'test'
   ...
 # Subtest: Current GLP-1 treatment produces resmetirom consideration, not automatic combination
 ok 15 - Current GLP-1 treatment produces resmetirom consideration, not automatic combination
   ---
-  duration_ms: 0.155489
+  duration_ms: 0.096445
   type: 'test'
   ...
 # Subtest: EU label separated from US semaglutide indication
 ok 16 - EU label separated from US semaglutide indication
   ---
-  duration_ms: 0.214255
+  duration_ms: 0.097167
   type: 'test'
   ...
 # Subtest: No chosen region: do not infer local approval
 ok 17 - No chosen region: do not infer local approval
   ---
-  duration_ms: 0.14472
+  duration_ms: 0.070957
   type: 'test'
   ...
 # Subtest: NIT evidence unconfirmed: pending, no candidate
 ok 18 - NIT evidence unconfirmed: pending, no candidate
   ---
-  duration_ms: 0.164582
+  duration_ms: 0.092911
   type: 'test'
   ...
 # Subtest: NIT evidence independently confirmed and cirrhosis excluded: candidate discussion
 ok 19 - NIT evidence independently confirmed and cirrhosis excluded: candidate discussion
   ---
-  duration_ms: 0.186087
+  duration_ms: 0.101844
   type: 'test'
   ...
 # Subtest: F4 cirrhosis: no MASH drugs; cirrhosis care retained
 ok 20 - F4 cirrhosis: no MASH drugs; cirrhosis care retained
   ---
-  duration_ms: 0.266676
+  duration_ms: 0.146582
   type: 'test'
   ...
 # Subtest: Discordant biopsy and NIT: specialist diagnostics, not MASH drug candidate
 ok 21 - Discordant biopsy and NIT: specialist diagnostics, not MASH drug candidate
   ---
-  duration_ms: 0.23921
+  duration_ms: 0.104718
   type: 'test'
   ...
 # Subtest: MetALD: parallel metabolic management and alcohol plan without extrapolated MASH indication
 ok 22 - MetALD: parallel metabolic management and alcohol plan without extrapolated MASH indication
   ---
-  duration_ms: 0.185603
+  duration_ms: 0.089906
   type: 'test'
   ...
 # Subtest: Known hepatitis: targeted differential review, no MASH drug eligibility
 ok 23 - Known hepatitis: targeted differential review, no MASH drug eligibility
   ---
-  duration_ms: 0.131236
+  duration_ms: 0.067452
   type: 'test'
   ...
 # Subtest: Urgent trigger retains original escalation and defers elective drug changes: {"safetyReview":{"bleeding":true}}
 ok 24 - Urgent trigger retains original escalation and defers elective drug changes: {"safetyReview":{"bleeding":true}}
   ---
-  duration_ms: 0.135098
+  duration_ms: 0.073041
   type: 'test'
   ...
 # Subtest: Urgent trigger retains original escalation and defers elective drug changes: {"safetyReview":{"confusion":true}}
 ok 25 - Urgent trigger retains original escalation and defers elective drug changes: {"safetyReview":{"confusion":true}}
   ---
-  duration_ms: 0.085374
+  duration_ms: 0.058989
   type: 'test'
   ...
 # Subtest: Urgent trigger retains original escalation and defers elective drug changes: {"labValues":{"fastingGlucose":2.8}}
 ok 26 - Urgent trigger retains original escalation and defers elective drug changes: {"labValues":{"fastingGlucose":2.8}}
   ---
-  duration_ms: 0.131902
+  duration_ms: 0.086871
   type: 'test'
   ...
 # Subtest: Urgent trigger retains original escalation and defers elective drug changes: {"systolicBP":85}
 ok 27 - Urgent trigger retains original escalation and defers elective drug changes: {"systolicBP":85}
   ---
-  duration_ms: 0.090154
+  duration_ms: 0.07293
   type: 'test'
   ...
 # Subtest: Urgent trigger retains original escalation and defers elective drug changes: {"labValues":{"bilirubin":250}}
 ok 28 - Urgent trigger retains original escalation and defers elective drug changes: {"labValues":{"bilirubin":250}}
   ---
-  duration_ms: 0.141616
+  duration_ms: 0.089035
   type: 'test'
   ...
 # Subtest: Urgent trigger retains original escalation and defers elective drug changes: {"acuteIllness":true}
 ok 29 - Urgent trigger retains original escalation and defers elective drug changes: {"acuteIllness":true}
   ---
-  duration_ms: 0.088961
+  duration_ms: 0.073661
   type: 'test'
   ...
 # Subtest: Frailty and low BMI never trigger weight-loss target
 ok 30 - Frailty and low BMI never trigger weight-loss target
   ---
-  duration_ms: 0.164026
+  duration_ms: 0.117007
   type: 'test'
   ...
 # Subtest: No steatosis: no MASH-directed pharmacotherapy
 ok 31 - No steatosis: no MASH-directed pharmacotherapy
   ---
-  duration_ms: 0.130865
+  duration_ms: 0.107482
   type: 'test'
   ...
 # Subtest: Diabetes above target: separate 3-month glycemic follow-up
 ok 32 - Diabetes above target: separate 3-month glycemic follow-up
   ---
-  duration_ms: 0.141824
+  duration_ms: 0.109686
   type: 'test'
   ...
 # Subtest: Diabetes with CV indication: lipid monitoring after medication changes
 ok 33 - Diabetes with CV indication: lipid monitoring after medication changes
   ---
-  duration_ms: 0.119898
+  duration_ms: 0.088884
   type: 'test'
   ...
 1..33
@@ -205,4 +205,4 @@ ok 33 - Diabetes with CV indication: lipid monitoring after medication changes
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 557.507644
+# duration_ms 297.547389

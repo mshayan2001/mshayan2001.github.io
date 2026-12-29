@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: mg/dL to mmol/L and back without engine rounding
+ok 1 - mg/dL to mmol/L and back without engine rounding
+  ---
+  duration_ms: 0.801761
+  type: 'test'
+  ...
+# Subtest: easl fasting metabolic boundary 100 mg/dL
+ok 2 - easl fasting metabolic boundary 100 mg/dL
+  ---
+  duration_ms: 1.878489
+  type: 'test'
+  ...
+# Subtest: easl OGTT metabolic boundary 140 mg/dL
+ok 3 - easl OGTT metabolic boundary 140 mg/dL
+  ---
+  duration_ms: 0.368907
+  type: 'test'
+  ...
+# Subtest: jsh fasting metabolic boundary 100 mg/dL
+ok 4 - jsh fasting metabolic boundary 100 mg/dL
+  ---
+  duration_ms: 0.499244
+  type: 'test'
+  ...
+# Subtest: jsh OGTT metabolic boundary 140 mg/dL
+ok 5 - jsh OGTT metabolic boundary 140 mg/dL
+  ---
+  duration_ms: 1.445574
+  type: 'test'
+  ...
+# Subtest: fastingGlucose glucose safety thresholds: 54, 70 and prototype high 300 mg/dL
+ok 6 - fastingGlucose glucose safety thresholds: 54, 70 and prototype high 300 mg/dL
+  ---
+  duration_ms: 0.678305
+  type: 'test'
+  ...
+# Subtest: currentGlucoseMmolL glucose safety thresholds: 54, 70 and prototype high 300 mg/dL
+ok 7 - currentGlucoseMmolL glucose safety thresholds: 54, 70 and prototype high 300 mg/dL
+  ---
+  duration_ms: 0.334916
+  type: 'test'
+  ...
+# Subtest: Random current glucose is not substituted for fasting diagnostic criterion
+ok 8 - Random current glucose is not substituted for fasting diagnostic criterion
+  ---
+  duration_ms: 0.104017
+  type: 'test'
+  ...
+# Subtest: BMI 30 with documented steatosis qualifies even with all other criteria absent
+ok 9 - BMI 30 with documented steatosis qualifies even with all other criteria absent
+  ---
+  duration_ms: 0.246653
+  type: 'test'
+  ...
+# Subtest: Invalid and absent glucose are not normalized to healthy values
+ok 10 - Invalid and absent glucose are not normalized to healthy values
+  ---
+  duration_ms: 0.277829
+  type: 'test'
+  ...
+# Subtest: User-facing glucose labels and output use mg/dL; HbA1c and sodium retain correct units
+ok 11 - User-facing glucose labels and output use mg/dL; HbA1c and sodium retain correct units
+  ---
+  duration_ms: 0.469098
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 286.386542

@@ -2,13 +2,13 @@ TAP version 13
 # Subtest: Branded multi-page PDF is generated with patient-specific findings and mg/dL units
 ok 1 - Branded multi-page PDF is generated with patient-specific findings and mg/dL units
   ---
-  duration_ms: 306.265524
+  duration_ms: 174.099908
   type: 'test'
   ...
 # Subtest: PDF refuses to silently produce an unbranded report when logo is invalid
 ok 2 - PDF refuses to silently produce an unbranded report when logo is invalid
   ---
-  duration_ms: 1.549322
+  duration_ms: 0.852418
   type: 'test'
   ...
 1..2
@@ -19,4 +19,4 @@ ok 2 - PDF refuses to silently produce an unbranded report when logo is invalid
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 979.886053
+# duration_ms 509.808121
