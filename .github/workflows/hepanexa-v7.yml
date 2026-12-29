@@ -3,7 +3,7 @@ on:
   push:
     branches: [clinical-v7]
     paths:
-      - HepaNexa-v7-research-source.zip
+      - HepaNexa-v7.1-research-source.zip
       - .github/workflows/hepanexa-v7.yml
   workflow_dispatch:
 permissions:
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extract V7 source
-        run: mkdir -p v7-source && unzip -q HepaNexa-v7-research-source.zip -d v7-source
+        run: mkdir -p v7-source && unzip -q HepaNexa-v7.1-research-source.zip -d v7-source
       - uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -38,6 +38,7 @@ jobs:
           pnpm run test:clinical | tee V7-clinical-regression-results.txt
           node --test tests/v6-management.test.cjs | tee V7-management-regression-results.txt
           node --test tests/v7-treatment.test.cjs | tee V7-treatment-test-results.txt
+          node --test tests/v7-glucose.test.cjs | tee V7-glucose-test-results.txt
           pnpm run typecheck:clinical
           pnpm run typecheck:libs
           pnpm --filter @workspace/masld-assessment run typecheck
