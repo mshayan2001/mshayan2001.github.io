@@ -26,6 +26,9 @@ jobs:
           node-version: '22'
           cache: pnpm
           cache-dependency-path: v6-source/pnpm-lock.yaml
+      - name: Dependency install
+        working-directory: v6-source
+        run: pnpm install --frozen-lockfile
       - name: V6 management tests and retained clinical and presentation regressions
         working-directory: v6-source
         run: |
